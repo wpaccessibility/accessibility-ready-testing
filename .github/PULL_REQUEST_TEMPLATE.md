@@ -1,6 +1,6 @@
 <!--
 BEFORE OPENING YOUR PULL REQUEST:
-- Make sure your code is backward-compatible with WordPress 6.7 and PHP 8.0.
+- Make sure your code is backward-compatible with WordPress 6.7 and PHP 8.1.
 - Make sure your code follows the WordPress coding standards.
 - Make sure your code is properly documented.
 -->
