@@ -43,11 +43,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'wp_enqueue_scripts', 'art_enqueue_scripts' );
+add_action( 'wp_enqueue_scripts', 'wpart_enqueue_scripts' );
 /**
  * Enqueue testing scripts.
  */
-function art_enqueue_scripts() {
+function wpart_enqueue_scripts() {
 	wp_enqueue_script(
 		'accessibility-ready-testing',
 		plugins_url( 'js/testing.js', __FILE__ ),
@@ -57,12 +57,12 @@ function art_enqueue_scripts() {
 	);
 }
 
-add_shortcode( 'theme_patterns', 'art_get_block_patterns' );
+add_shortcode( 'theme_patterns', 'wpart_get_block_patterns' );
 /**
  * Get all unique theme block patterns and render.
  * Makes testing theme block patterns more manageable.
  */
-function art_get_block_patterns() {
+function wpart_get_block_patterns() {
 	$registry = WP_Block_Patterns_Registry::get_instance();
 	$patterns = $registry->get_all_registered();
 	$names    = wp_list_pluck( $patterns, 'name' );
