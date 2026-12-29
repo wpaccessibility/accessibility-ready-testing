@@ -17,6 +17,12 @@ Plugin to support the accessibility-ready testing process.
 
 This is the development environment for Accessibility Ready Testing.
 
+## Landmark checks
+
+The browser console reports outermost elements and non-whitespace text nodes in the body outside a qualifying landmark. Contents of reported elements are not reported separately. The head, script and link elements, the WordPress admin bar (`#wpadminbar`), and their contents are ignored. It also explains why an unnamed form or region does not qualify. Descendants of qualifying landmarks are not reported.
+
+Name checks use `aria-label`, `aria-labelledby`, and `title`. They are a heuristic, not a complete accessible-name calculation.
+
 
 ## Contact
 

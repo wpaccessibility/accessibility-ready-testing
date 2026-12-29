@@ -17,7 +17,7 @@
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/license/gpl-2.0.txt
  * Domain Path: lang
- * Version:     1.0.0
+ * Version:     0.1.0
  */
 
 /*
@@ -43,11 +43,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_shortcode( 'theme_patterns', 'wpa_get_block_patterns' );
+add_action( 'wp_enqueue_scripts', 'art_enqueue_scripts' );
 /**
- * Get all block patterns and render.
+ * Enqueue testing scripts.
  */
-function wpa_get_block_patterns() {
+function art_enqueue_scripts() {
+	wp_enqueue_script(
+		'accessibility-ready-testing',
+		plugins_url( 'js/testing.js', __FILE__ ),
+		array(),
+		filemtime( plugin_dir_path( __FILE__ ) . 'js/testing.js' ),
+		true
+	);
+}
+
+add_shortcode( 'theme_patterns', 'art_get_block_patterns' );
+/**
+ * Get all unique theme block patterns and render.
+ * Makes testing theme block patterns more manageable.
+ */
+function art_get_block_patterns() {
 	$registry = WP_Block_Patterns_Registry::get_instance();
 	$patterns = $registry->get_all_registered();
 	$names    = wp_list_pluck( $patterns, 'name' );
